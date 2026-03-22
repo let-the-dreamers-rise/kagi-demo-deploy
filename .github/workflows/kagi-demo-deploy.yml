@@ -1,0 +1,24 @@
+name: Kagi Demo Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      kagi_agent_id:
+        description: "Kagi agent id"
+        required: false
+        type: string
+      kagi_source:
+        description: "Source system"
+        required: false
+        type: string
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show dispatch proof
+        run: |
+          echo "Kagi deploy accepted"
+          echo "Agent: ${{ inputs.kagi_agent_id }}"
+          echo "Source: ${{ inputs.kagi_source }}"
+          echo "Time: $(date -u)"
